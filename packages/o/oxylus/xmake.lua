@@ -33,7 +33,7 @@ package("oxylus")
     add_configs("compile_resources", {description = "Run rcli to build shader packs and cook assets", default = true, type = "boolean"})
 
     add_deps("miniaudio 0.11.25", {system = false})
-    add_deps("fastgltf-ox v0.8.0", {system = false})
+    add_deps("fastgltf-ox v0.8.0+ox.1", {system = false})
     add_deps("meshoptimizer v1.2", {system = false})
     add_deps("libsdl3 3.4.12", {})
     add_deps("basisu-ox 2.50", {debug = false, system = false})
@@ -114,7 +114,7 @@ package("oxylus")
         -- OxylusDotNet needs the engine after it for single pass linkers, and ResourceCompiler is rcli's alone
         -- vir's logging macros use __VA_OPT__, which MSVC's traditional preprocessor rejects. clang-cl takes the flag
         -- too, and ignores it
-        package:add("deps", "vir 2026.10.19", {
+        package:add("deps", "vir 2026.11.05", {
             debug = package:is_debug(),
             system = false,
             configs = {cxflags = package:is_plat("windows") and "/Zc:preprocessor" or nil},
