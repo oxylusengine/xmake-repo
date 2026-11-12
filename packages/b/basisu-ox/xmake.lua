@@ -29,7 +29,7 @@ package("basisu-ox")
         package:add("defines", "BASISU_SUPPORT_SSE=" .. (package:config("sse") and "1" or "0"))
     end)
 
-    on_install("windows|x64", "windows|arm64", "mingw|x86_64", "macosx", "linux", function (package)
+    on_install("windows|x64", "windows|arm64", "mingw|x86_64", "macosx", "linux", "android", function (package)
         -- zstd comes from its own package rather than the bundled amalgamation, so a consumer that also links zstd
         -- doesn't end up with two copies of it
         for _, file in ipairs({"encoder/basisu_comp.cpp", "encoder/basisu_xbc7_encode.cpp",

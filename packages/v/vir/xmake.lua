@@ -10,7 +10,7 @@ package("vir")
 
     add_deps("vulkan-headers", "vulkan-memory-allocator", "fmt", "unordered_dense", "svector", "tracy")
 
-    on_install("windows|x64", "macosx|x86_64", "macosx|arm64", "linux|x86_64", "linux|arm64", function (package)
+    on_install("windows|x64", "macosx|x86_64", "macosx|arm64", "linux|x86_64", "linux|arm64", "android|arm64-v8a", "android|x86_64", function (package)
         import("package.tools.xmake").install(package, {tests = false})
     end)
 
