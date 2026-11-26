@@ -9,6 +9,7 @@ package("vir")
     add_versions("2026.11.05", "7292281daa9c313a96da29a195a9e03f9250f020")
     add_versions("2026.11.26", "8bbecb9b6f8c4ea827b6cdb7488bdfea0ce792fe")
     add_versions("2026.11.26.1", "3af4d044eb9b9acd276596f5ab8f3777827b102a")
+    add_versions("2026.11.26.2", "098a9f35e1ba598cfdb3332168601df671379712")
 
     add_deps("vulkan-headers", "vulkan-memory-allocator", "fmt", "unordered_dense", "svector", "tracy")
 
