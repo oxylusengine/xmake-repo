@@ -16,10 +16,18 @@ package("vir")
     add_versions("2026.12.10", "af45bb2418f1276f1e27bad27ba02cbf5f224209")
     add_versions("2026.12.10.1", "7a4424297d5d13ceb06130138370900bdc2c08e5")
 
-    add_deps("vulkan-headers", "vulkan-memory-allocator", "fmt", "unordered_dense", "svector", "tracy")
+    -- a config, so the install hash follows it. tracy's own configs are not part of vir's hash, and a vir built
+    -- with zones links only against an enabled tracy
+    add_configs("profile", {description = "Enable Tracy profiling", default = false, type = "boolean"})
+
+    add_deps("vulkan-headers", "vulkan-memory-allocator", "fmt", "unordered_dense", "svector")
+
+    on_load(function (package)
+        package:add("deps", "tracy", {configs = {tracy_enable = package:config("profile")}})
+    end)
 
     on_install("windows|x64", "macosx|x86_64", "macosx|arm64", "linux|x86_64", "linux|arm64", "android|arm64-v8a", "android|x86_64", function (package)
-        import("package.tools.xmake").install(package, {tests = false})
+        import("package.tools.xmake").install(package, {tests = false, profile = package:config("profile")})
     end)
 
     on_test(function (package)
