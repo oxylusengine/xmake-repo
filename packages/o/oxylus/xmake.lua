@@ -114,7 +114,7 @@ package("oxylus")
         -- OxylusDotNet needs the engine after it for single pass linkers, and ResourceCompiler is rcli's alone
         -- vir's logging macros use __VA_OPT__, which MSVC's traditional preprocessor rejects. clang-cl takes the flag
         -- too, and ignores it
-        package:add("deps", "vir 2026.11.05", {
+        package:add("deps", "vir 2026.12.10.1", {
             debug = package:is_debug(),
             system = false,
             configs = {cxflags = package:is_plat("windows") and "/Zc:preprocessor" or nil},
