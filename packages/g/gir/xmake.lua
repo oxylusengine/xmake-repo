@@ -6,6 +6,7 @@ package("gir")
     add_urls("https://github.com/exdal/gir.git")
 
     add_versions("2026.12.27", "857633412dbaab8efca1fb4dbaa28130715ccd27")
+    add_versions("2026.12.27.1", "8ee930d5124cd2757c59c090ae59c7901785800d")
 
     add_deps("vulkan-headers")
 
