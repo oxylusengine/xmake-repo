@@ -23,6 +23,7 @@ package("fastgltf-ox")
     add_configs("small_vector", {description = "Uses a custom SmallVector type optimised for small arrays", default = false, type = "boolean"})
     add_configs("memory_pool", {description = "Disables the memory allocation algorithm based on polymorphic resources", default = false, type = "boolean"})
     add_configs("f64", {description = "Default to 64-bit double precision floats for everything", default = false, type = "boolean"})
+    add_configs("deprecated_ext", {description = "Enable support for deprecated extensions (KHR_materials_pbrSpecularGlossiness)", default = false, type = "boolean"})
     add_configs("cxx_standard", {description = "Select c++ standard to build.", default = "17", type = "string", values = {"17", "20"}})
     if is_plat("linux", "mingw") then
         add_configs("shared", {description = "Build shared library.", default = false, type = "boolean", readonly = true})
@@ -31,6 +32,13 @@ package("fastgltf-ox")
     add_deps("cmake")
     add_deps("simdjson")
 
+    on_load(function (package)
+        -- adds members to fastgltf's structs, so whoever includes it has to agree with the library
+        if package:config("deprecated_ext") then
+            package:add("defines", "FASTGLTF_ENABLE_DEPRECATED_EXT=1")
+        end
+    end)
+
     on_install("windows|x64", "mingw|x86_64", "macosx|x86_64", "macosx|arm64", "linux|x86_64", "linux|arm64", function (package)
         local configs = {}
         table.insert(configs, "-DCMAKE_BUILD_TYPE=" .. (package:is_debug() and "Debug" or "Release"))
@@ -38,6 +46,7 @@ package("fastgltf-ox")
         table.insert(configs, "-DFASTGLTF_USE_CUSTOM_SMALLVECTOR=" .. (package:config("small_vector") and "ON" or "OFF"))
         table.insert(configs, "-DFASTGLTF_DISABLE_CUSTOM_MEMORY_POOL=" .. (package:config("memory_pool") and "ON" or "OFF"))
         table.insert(configs, "-DFASTGLTF_USE_64BIT_FLOAT=" .. (package:config("f64") and "ON" or "OFF"))
+        table.insert(configs, "-DFASTGLTF_ENABLE_DEPRECATED_EXT=" .. (package:config("deprecated_ext") and "ON" or "OFF"))
         table.insert(configs, "-DFASTGLTF_COMPILE_AS_CPP20=" .. ((package:config("cxx_standard") == "20") and "ON" or "OFF"))
         import("package.tools.cmake").install(package, configs, {packagedeps = "simdjson"})
     end)
